@@ -1,0 +1,589 @@
+==================
+If statement with else if chain
+==================
+
+fn sign(x: i32) i32 {
+    if (x > 0) {
+        return 1;
+    } else if (x < 0) {
+        return -1;
+    } else {
+        return 0;
+    }
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (builtin_type)))
+    (builtin_type)
+    (block
+      (if_statement
+        (binary_expression
+          (identifier)
+          (integer))
+        (block_expression
+          (block
+            (expression_statement
+              (return_expression
+                (integer)))))
+        (else_clause
+          (if_statement
+            (binary_expression
+              (identifier)
+              (integer))
+            (block_expression
+              (block
+                (expression_statement
+                  (return_expression
+                    (unary_expression
+                      (integer))))))
+            (else_clause
+              (labeled_statement
+                (block
+                  (expression_statement
+                    (return_expression
+                      (integer))))))))))))
+
+==================
+If statement with optional and error union payload captures
+==================
+
+fn unwrap(opt: ?u32, res: anyerror!u32) u32 {
+    if (opt) |v| {
+        return v;
+    }
+    if (res) |ok| {
+        return ok;
+    } else |err| {
+        _ = err;
+        return 0;
+    }
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (nullable_type
+          (builtin_type)))
+      (parameter
+        (identifier)
+        (error_union_type
+          (builtin_type)
+          (builtin_type))))
+    (builtin_type)
+    (block
+      (if_statement
+        (identifier)
+        (payload
+          (identifier))
+        (block_expression
+          (block
+            (expression_statement
+              (return_expression
+                (identifier))))))
+      (if_statement
+        (identifier)
+        (payload
+          (identifier))
+        (block_expression
+          (block
+            (expression_statement
+              (return_expression
+                (identifier)))))
+        (else_clause
+          (payload
+            (identifier))
+          (labeled_statement
+            (block
+              (variable_declaration
+                (identifier)
+                (identifier))
+              (expression_statement
+                (return_expression
+                  (integer))))))))))
+
+==================
+Comptime if and inline for
+==================
+
+fn meta(comptime T: type) usize {
+    if (comptime T == u8) return 1;
+    var count: usize = 0;
+    inline for (.{ u8, u16, u32 }) |Item| {
+        count += @sizeOf(Item);
+    }
+    return count;
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (builtin_type)))
+    (builtin_type)
+    (block
+      (if_statement
+        (comptime_expression
+          (binary_expression
+            (identifier)
+            (builtin_type)))
+        (return_expression
+          (integer)))
+      (variable_declaration
+        (identifier)
+        (builtin_type)
+        (integer))
+      (labeled_statement
+        (for_statement
+          (anonymous_struct_initializer
+            (initializer_list
+              (builtin_type)
+              (builtin_type)
+              (builtin_type)))
+          (payload
+            (identifier))
+          (block_expression
+            (block
+              (variable_declaration
+                (identifier)
+                (builtin_function
+                  (builtin_identifier)
+                  (arguments
+                    (identifier))))))))
+      (expression_statement
+        (return_expression
+          (identifier))))))
+
+==================
+Labeled for loop with break and continue
+==================
+
+fn search(grid: [][]const u8, target: u8) bool {
+    return outer: for (grid) |row| {
+        for (row) |cell| {
+            if (cell == 0) continue :outer;
+            if (cell == target) break :outer true;
+        }
+    } else false;
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (slice_type
+          (slice_type
+            (builtin_type))))
+      (parameter
+        (identifier)
+        (builtin_type)))
+    (builtin_type)
+    (block
+      (expression_statement
+        (return_expression
+          (for_expression
+            (block_label
+              (identifier))
+            (identifier)
+            (payload
+              (identifier))
+            (block
+              (labeled_statement
+                (for_statement
+                  (identifier)
+                  (payload
+                    (identifier))
+                  (block_expression
+                    (block
+                      (if_statement
+                        (binary_expression
+                          (identifier)
+                          (integer))
+                        (continue_expression
+                          (break_label
+                            (identifier))))
+                      (if_statement
+                        (binary_expression
+                          (identifier)
+                          (identifier))
+                        (break_expression
+                          (break_label
+                            (identifier))
+                          (boolean))))))))
+            (boolean)))))))
+
+==================
+Inline while loop with optional payload and continue expression
+==================
+
+fn drain(it: *Iter) void {
+    var n: usize = 0;
+    while (it.next()) |item| : (n += 1) {
+        use(item);
+    }
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (pointer_type
+          (identifier))))
+    (builtin_type)
+    (block
+      (variable_declaration
+        (identifier)
+        (builtin_type)
+        (integer))
+      (labeled_statement
+        (while_statement
+          (call_expression
+            (field_expression
+              (identifier)
+              (identifier))
+            (arguments))
+          (payload
+            (identifier))
+          (assignment_expression
+            (identifier)
+            (integer))
+          (block_expression
+            (block
+              (expression_statement
+                (call_expression
+                  (identifier)
+                  (arguments
+                    (identifier)))))))))))
+
+==================
+While loop with error union capture and else payload
+==================
+
+fn readAll(r: *Reader) void {
+    while (r.readByte()) |b| {
+        handle(b);
+    } else |err| {
+        report(err);
+    }
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (pointer_type
+          (identifier))))
+    (builtin_type)
+    (block
+      (labeled_statement
+        (while_statement
+          (call_expression
+            (field_expression
+              (identifier)
+              (identifier))
+            (arguments))
+          (payload
+            (identifier))
+          (block_expression
+            (block
+              (expression_statement
+                (call_expression
+                  (identifier)
+                  (arguments
+                    (identifier))))))
+          (else_clause
+            (payload
+              (identifier))
+            (labeled_statement
+              (block
+                (expression_statement
+                  (call_expression
+                    (identifier)
+                    (arguments
+                      (identifier))))))))))))
+
+==================
+Labeled switch with continue to tag
+==================
+
+fn fsm(start: State) u32 {
+    return state: switch (start) {
+        .init => continue :state .running,
+        .running => 1,
+        .done => 0,
+    };
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (identifier)))
+    (builtin_type)
+    (block
+      (expression_statement
+        (return_expression
+          (switch_expression
+            (block_label
+              (identifier))
+            (identifier)
+            (switch_case
+              (field_expression
+                (identifier))
+              (continue_expression
+                (break_label
+                  (identifier))
+                (field_expression
+                  (identifier))))
+            (switch_case
+              (field_expression
+                (identifier))
+              (integer))
+            (switch_case
+              (field_expression
+                (identifier))
+              (integer))))))))
+
+==================
+Switch prong with inline, pointer capture, and block body
+==================
+
+fn eval(u: Value) i32 {
+    return switch (u) {
+        .int => |*v| {
+            v.* += 1;
+            break :blk v.*;
+        },
+        inline .a, .b => |tag| @intFromEnum(tag),
+        else => 0,
+    };
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (identifier)))
+    (builtin_type)
+    (block
+      (expression_statement
+        (return_expression
+          (switch_expression
+            (identifier)
+            (switch_case
+              (field_expression
+                (identifier))
+              (payload
+                (identifier))
+              (block
+                (variable_declaration
+                  (dereference_expression
+                    (identifier))
+                  (integer))
+                (expression_statement
+                  (break_expression
+                    (break_label
+                      (identifier))
+                    (dereference_expression
+                      (identifier))))))
+            (switch_case
+              (field_expression
+                (identifier))
+              (field_expression
+                (identifier))
+              (payload
+                (identifier))
+              (builtin_function
+                (builtin_identifier)
+                (arguments
+                  (identifier))))
+            (switch_case
+              (integer))))))))
+
+==================
+Comptime block and nosuspend expression
+==================
+
+fn check() void {
+    comptime {
+        assert(true);
+    }
+    nosuspend work();
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (builtin_type)
+    (block
+      (comptime_statement
+        (block
+          (expression_statement
+            (call_expression
+              (identifier)
+              (arguments
+                (boolean))))))
+      (nosuspend_statement
+        (expression_statement
+          (call_expression
+            (identifier)
+            (arguments)))))))
+
+==================
+Labeled block statement with break value
+==================
+
+fn compute(cond: bool) i32 {
+    const result: i32 = blk: {
+        if (cond) break :blk 10;
+        break :blk 20;
+    };
+    return result;
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (builtin_type)))
+    (builtin_type)
+    (block
+      (variable_declaration
+        (identifier)
+        (builtin_type)
+        (labeled_type_expression
+          (block_label
+            (identifier))
+          (block
+            (if_statement
+              (identifier)
+              (break_expression
+                (break_label
+                  (identifier))
+                (integer)))
+            (expression_statement
+              (break_expression
+                (break_label
+                  (identifier))
+                (integer))))))
+      (expression_statement
+        (return_expression
+          (identifier))))))
+
+==================
+Unreachable and void return
+==================
+
+fn assertNotZero(x: u32) void {
+    if (x == 0) unreachable;
+    return;
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (builtin_type)))
+    (builtin_type)
+    (block
+      (if_statement
+        (binary_expression
+          (identifier)
+          (integer)))
+      (expression_statement
+        (return_expression)))))
+
+==================
+Destructuring assignment statement
+==================
+
+fn swap() void {
+    var a: i32 = 1;
+    var b: i32 = 2;
+    const x, var y = .{ a, b };
+    a, b = .{ b, a };
+    _ = .{ x, y };
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (builtin_type)
+    (block
+      (variable_declaration
+        (identifier)
+        (builtin_type)
+        (integer))
+      (variable_declaration
+        (identifier)
+        (builtin_type)
+        (integer))
+      (variable_declaration
+        (identifier)
+        (identifier)
+        (anonymous_struct_initializer
+          (initializer_list
+            (identifier)
+            (identifier))))
+      (variable_declaration
+        (identifier)
+        (identifier)
+        (anonymous_struct_initializer
+          (initializer_list
+            (identifier)
+            (identifier))))
+      (variable_declaration
+        (identifier)
+        (anonymous_struct_initializer
+          (initializer_list
+            (identifier)
+            (identifier)))))))

@@ -16,13 +16,13 @@
   (#match? @type "^[A-Z_][a-zA-Z0-9_]*"))
 
 (variable_declaration
-  (identifier) @type
-  "="
-  [
+  name: (identifier) @type
+  value: [
     (struct_declaration)
     (enum_declaration)
     (union_declaration)
     (opaque_declaration)
+    (error_set_declaration)
   ])
 
 [
@@ -44,10 +44,6 @@
   .
   member: (identifier) @constant)
 
-(enum_declaration
-  (container_field
-    type: (identifier) @constant))
-
 ; Labels
 (block_label
   (identifier) @label)
@@ -66,6 +62,10 @@
 
 (container_field
   name: (identifier) @variable.member)
+
+(enum_declaration
+  (container_field
+    name: (identifier) @constant))
 
 (initializer_list
   (assignment_expression
@@ -88,9 +88,9 @@
 
 ; Modules
 (variable_declaration
-  (identifier) @module
-  (builtin_function
-    (builtin_identifier) @keyword.import
+  name: (identifier) @module
+  value: (builtin_function
+    function: (builtin_identifier) @keyword.import
     (#any-of? @keyword.import "@import" "@cImport")))
 
 ; Builtins

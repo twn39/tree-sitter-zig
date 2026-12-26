@@ -140,7 +140,7 @@ module.exports = grammar({
       )),
       optional('threadlocal'),
       $._variable_declaration_header,
-      optional(seq('=', $.expression)),
+      optional(seq('=', field('value', $.expression))),
       ';',
     ),
 
@@ -175,7 +175,7 @@ module.exports = grammar({
 
     _variable_declaration_header: $ => prec(1, seq(
       choice('const', 'var'),
-      $.identifier,
+      field('name', $.identifier),
       optional(seq(
         ':',
         field('type', choice($.type_expression, $.if_type_expression, $.comptime_type_expression)),
@@ -203,7 +203,7 @@ module.exports = grammar({
     _function_prototype: $ => seq(
       'fn',
       optional(field('name', $.identifier)),
-      $.parameters,
+      field('parameters', $.parameters),
       optional($.byte_alignment),
       optional($.address_space),
       optional($.link_section),
@@ -757,9 +757,9 @@ module.exports = grammar({
 
     field_initializer: $ => seq(
       '.',
-      $.identifier,
+      field('name', $.identifier),
       '=',
-      $.expression,
+      field('value', $.expression),
     ),
 
     labeled_type_expression: $ => seq($.block_label, $.block),
@@ -783,8 +783,8 @@ module.exports = grammar({
     arguments: $ => seq('(', optionalCommaSep($.expression), ')'),
 
     builtin_function: $ => seq(
-      $.builtin_identifier,
-      $.arguments,
+      field('function', $.builtin_identifier),
+      field('arguments', $.arguments),
     ),
 
     string: $ => seq(

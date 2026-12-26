@@ -1,0 +1,492 @@
+==================
+Integer literals in decimal, hex, octal, and binary
+==================
+
+const dec = 1_000_000;
+const hex = 0xCAFE_BABE;
+const oct = 0o755;
+const bin = 0b1111_0000;
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (integer))
+  (variable_declaration
+    (identifier)
+    (integer))
+  (variable_declaration
+    (identifier)
+    (integer))
+  (variable_declaration
+    (identifier)
+    (integer)))
+
+==================
+Decimal and hexadecimal float literals
+==================
+
+const f1 = 3.14159;
+const f2 = 1.5e+10;
+const f3 = 0x1.fp-3;
+const f4 = 0x1p4;
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (float))
+  (variable_declaration
+    (identifier)
+    (float))
+  (variable_declaration
+    (identifier)
+    (float))
+  (variable_declaration
+    (identifier)
+    (float)))
+
+==================
+Character and string escape sequences
+==================
+
+const ch_a = 'a';
+const ch_nl = '\n';
+const ch_hex = '\x7f';
+const ch_uni = '\u{1F600}';
+const str = "line1\n\t\"quoted\"\\\x00\u{0041}";
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (character
+      (character_content)))
+  (variable_declaration
+    (identifier)
+    (character
+      (escape_sequence)))
+  (variable_declaration
+    (identifier)
+    (character
+      (escape_sequence)))
+  (variable_declaration
+    (identifier)
+    (character
+      (escape_sequence)))
+  (variable_declaration
+    (identifier)
+    (string
+      (string_content)
+      (escape_sequence)
+      (escape_sequence)
+      (escape_sequence)
+      (string_content)
+      (escape_sequence)
+      (escape_sequence)
+      (escape_sequence)
+      (escape_sequence))))
+
+==================
+Boolean, null, undefined, and arbitrary bit-width integer types
+==================
+
+const t = true;
+const f = false;
+const n: ?u1 = null;
+var uninit: i17 = undefined;
+const wide: u128 = 0;
+const tiny: i3 = -1;
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (boolean))
+  (variable_declaration
+    (identifier)
+    (boolean))
+  (variable_declaration
+    (identifier)
+    (nullable_type
+      (builtin_type)))
+  (variable_declaration
+    (identifier)
+    (builtin_type))
+  (variable_declaration
+    (identifier)
+    (builtin_type)
+    (integer))
+  (variable_declaration
+    (identifier)
+    (builtin_type)
+    (unary_expression
+      (integer))))
+
+==================
+Extended @"..." identifiers in declarations, fields, and calls
+==================
+
+const @"type" = struct {
+    @"fn": u32,
+    pub fn @"return"(self: @"type") u32 {
+        return self.@"fn";
+    }
+};
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier
+      (string
+        (string_content)))
+    (struct_declaration
+      (container_field
+        (identifier
+          (string
+            (string_content)))
+        (builtin_type))
+      (function_declaration
+        (identifier
+          (string
+            (string_content)))
+        (parameters
+          (parameter
+            (identifier)
+            (identifier
+              (string
+                (string_content)))))
+        (builtin_type)
+        (block
+          (expression_statement
+            (return_expression
+              (field_expression
+                (identifier)
+                (identifier
+                  (string
+                    (string_content)))))))))))
+
+==================
+Enum literals and anonymous struct field assignments
+==================
+
+fn config() void {
+    const mode: Mode = .fast;
+    const opts = .{
+        .mode = mode,
+        .retries = 3,
+    };
+    _ = opts;
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (builtin_type)
+    (block
+      (variable_declaration
+        (identifier)
+        (identifier)
+        (field_expression
+          (identifier)))
+      (variable_declaration
+        (identifier)
+        (anonymous_struct_initializer
+          (initializer_list
+            (assignment_expression
+              (field_expression
+                (identifier))
+              (identifier))
+            (assignment_expression
+              (field_expression
+                (identifier))
+              (integer)))))
+      (variable_declaration
+        (identifier)
+        (identifier)))))
+
+==================
+Compound assignment operators
+==================
+
+fn mutate(x: *u32) void {
+    x.* += 1;
+    x.* +%= 2;
+    x.* +|= 3;
+    x.* -= 1;
+    x.* -%= 2;
+    x.* -|= 3;
+    x.* *= 2;
+    x.* *%= 2;
+    x.* *|= 2;
+    x.* /= 2;
+    x.* %= 3;
+    x.* &= 0xff;
+    x.* |= 0x01;
+    x.* ^= 0x10;
+    x.* <<= 1;
+    x.* <<|= 1;
+    x.* >>= 1;
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (pointer_type
+          (builtin_type))))
+    (builtin_type)
+    (block
+      (variable_declaration
+        (dereference_expression
+          (identifier))
+        (integer))
+      (variable_declaration
+        (dereference_expression
+          (identifier))
+        (integer))
+      (variable_declaration
+        (dereference_expression
+          (identifier))
+        (integer))
+      (variable_declaration
+        (dereference_expression
+          (identifier))
+        (integer))
+      (variable_declaration
+        (dereference_expression
+          (identifier))
+        (integer))
+      (variable_declaration
+        (dereference_expression
+          (identifier))
+        (integer))
+      (variable_declaration
+        (dereference_expression
+          (identifier))
+        (integer))
+      (variable_declaration
+        (dereference_expression
+          (identifier))
+        (integer))
+      (variable_declaration
+        (dereference_expression
+          (identifier))
+        (integer))
+      (variable_declaration
+        (dereference_expression
+          (identifier))
+        (integer))
+      (variable_declaration
+        (dereference_expression
+          (identifier))
+        (integer))
+      (variable_declaration
+        (dereference_expression
+          (identifier))
+        (integer))
+      (variable_declaration
+        (dereference_expression
+          (identifier))
+        (integer))
+      (variable_declaration
+        (dereference_expression
+          (identifier))
+        (integer))
+      (variable_declaration
+        (dereference_expression
+          (identifier))
+        (integer))
+      (variable_declaration
+        (dereference_expression
+          (identifier))
+        (integer))
+      (variable_declaration
+        (dereference_expression
+          (identifier))
+        (integer)))))
+
+==================
+Block label reusing builtin type name
+==================
+
+fn labeled() i32 {
+    const v = u8: {
+        break :u8 7;
+    };
+    return v;
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (builtin_type)
+    (block
+      (variable_declaration
+        (identifier)
+        (labeled_type_expression
+          (block_label
+            (identifier))
+          (block
+            (expression_statement
+              (break_expression
+                (break_label
+                  (identifier))
+                (integer))))))
+      (expression_statement
+        (return_expression
+          (identifier))))))
+
+==================
+Parameter with builtin type name and anytype
+==================
+
+fn generic(comptime type: anytype, val: anytype) void {
+    _ = type;
+    _ = val;
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (builtin_type))
+      (parameter
+        (identifier)
+        (builtin_type)))
+    (builtin_type)
+    (block
+      (variable_declaration
+        (identifier)
+        (builtin_type))
+      (variable_declaration
+        (identifier)
+        (identifier)))))
+
+==================
+Comments: line, doc, and top-level doc comments
+==================
+
+//! File doc
+/// Struct doc
+const Foo = struct {
+    // plain comment
+    //// separator
+    x: i32,
+};
+
+---
+
+(source_file
+  (comment)
+  (comment)
+  (variable_declaration
+    (identifier)
+    (struct_declaration
+      (comment)
+      (comment)
+      (container_field
+        (identifier)
+        (builtin_type)))))
+
+==================
+Comptime type expression after prefix operators
+==================
+
+const PtrComptime = *comptime getType();
+const SliceComptime = []const comptime getType();
+const NullableComptime = ?comptime getType();
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (call_expression
+      (pointer_type
+        (comptime_type_expression
+          (identifier)))
+      (arguments)))
+  (variable_declaration
+    (identifier)
+    (call_expression
+      (slice_type
+        (comptime_type_expression
+          (identifier)))
+      (arguments)))
+  (variable_declaration
+    (identifier)
+    (call_expression
+      (nullable_type
+        (comptime_type_expression
+          (identifier)))
+      (arguments))))
+
+==================
+Pointer address space, allowzero, volatile, and alignment qualifiers
+==================
+
+const DevPtr = *align(16) allowzero volatile addrspace(.generic) const u32;
+const SliceAlign = []align(4) const u8;
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (pointer_type
+      (integer)
+      (address_space
+        (field_expression
+          (identifier)))
+      (builtin_type)))
+  (variable_declaration
+    (identifier)
+    (slice_type
+      (byte_alignment
+        (integer))
+      (builtin_type))))
+
+==================
+Vector type and nested error union with optional slice
+==================
+
+const Vec4 = @Vector(4, f32);
+const Res = anyerror!?[]const u8;
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (builtin_function
+      (builtin_identifier)
+      (arguments
+        (integer)
+        (builtin_type))))
+  (variable_declaration
+    (identifier)
+    (error_union_type
+      (builtin_type)
+      (nullable_type
+        (slice_type
+          (builtin_type))))))

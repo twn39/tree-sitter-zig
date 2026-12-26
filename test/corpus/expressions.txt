@@ -14,7 +14,7 @@ fn calc(a: i32, b: i32, c: i32) i32 {
 (source_file
   (function_declaration
     name: (identifier)
-    (parameters
+    parameters: (parameters
       (parameter
         name: (identifier)
         type: (builtin_type))
@@ -27,14 +27,14 @@ fn calc(a: i32, b: i32, c: i32) i32 {
     type: (builtin_type)
     body: (block
       (variable_declaration
-        (identifier)
+        name: (identifier)
         (binary_expression
           left: (identifier)
           right: (binary_expression
             left: (identifier)
             right: (identifier))))
       (variable_declaration
-        (identifier)
+        name: (identifier)
         (binary_expression
           left: (binary_expression
             left: (binary_expression
@@ -47,7 +47,7 @@ fn calc(a: i32, b: i32, c: i32) i32 {
             left: (identifier)
             right: (identifier))))
       (variable_declaration
-        (identifier)
+        name: (identifier)
         (catch_expression
           (binary_expression
             left: (identifier)
@@ -74,7 +74,7 @@ fn deref(opt: ?i32) i32 {
 (source_file
   (function_declaration
     name: (identifier)
-    (parameters
+    parameters: (parameters
       (parameter
         name: (identifier)
         type: (nullable_type
@@ -106,7 +106,7 @@ fn zip(a: []const u8, b: []const u8) void {
 (source_file
   (function_declaration
     name: (identifier)
-    (parameters
+    parameters: (parameters
       (parameter
         name: (identifier)
         type: (slice_type
@@ -153,14 +153,14 @@ fn find(limit: usize) usize {
 (source_file
   (function_declaration
     name: (identifier)
-    (parameters
+    parameters: (parameters
       (parameter
         name: (identifier)
         type: (builtin_type)))
     type: (builtin_type)
     body: (block
       (variable_declaration
-        (identifier)
+        name: (identifier)
         type: (builtin_type)
         (integer))
       (expression_statement
@@ -198,7 +198,7 @@ fn classify(x: u8) u8 {
 (source_file
   (function_declaration
     name: (identifier)
-    (parameters
+    parameters: (parameters
       (parameter
         name: (identifier)
         type: (builtin_type)))
@@ -237,7 +237,7 @@ fn scoped() !i32 {
 (source_file
   (function_declaration
     name: (identifier)
-    (parameters)
+    parameters: (parameters)
     type: (error_union_type
       ok: (builtin_type))
     body: (block
@@ -255,7 +255,7 @@ fn scoped() !i32 {
             arguments: (arguments
               (identifier)))))
       (variable_declaration
-        (identifier)
+        name: (identifier)
         (labeled_type_expression
           (block_label
             (identifier))

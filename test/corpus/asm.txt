@@ -11,7 +11,7 @@ fn fence() void {
 (source_file
   (function_declaration
     name: (identifier)
-    (parameters)
+    parameters: (parameters)
     type: (builtin_type)
     body: (block
       (expression_statement
@@ -49,7 +49,7 @@ fn syscall(n: usize) usize {
 (source_file
   (function_declaration
     name: (identifier)
-    (parameters
+    parameters: (parameters
       (parameter
         name: (identifier)
         type: (builtin_type)))

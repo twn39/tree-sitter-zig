@@ -3,12 +3,13 @@
   (comment)* @doc
   .
   (variable_declaration
-    (identifier) @name
-    [
+    name: (identifier) @name
+    value: [
       (struct_declaration)
       (enum_declaration)
       (union_declaration)
       (opaque_declaration)
+      (error_set_declaration)
     ]) @definition.class
   (#strip! @doc "^///?\\s*")
   (#select-adjacent! @doc @definition.class)
@@ -16,20 +17,40 @@
 
 ; Method definitions inside container declarations
 (struct_declaration
+  (comment)* @doc
+  .
   (function_declaration
-    name: (identifier) @name) @definition.method)
+    name: (identifier) @name) @definition.method
+  (#strip! @doc "^///?\\s*")
+  (#select-adjacent! @doc @definition.method)
+)
 
 (enum_declaration
+  (comment)* @doc
+  .
   (function_declaration
-    name: (identifier) @name) @definition.method)
+    name: (identifier) @name) @definition.method
+  (#strip! @doc "^///?\\s*")
+  (#select-adjacent! @doc @definition.method)
+)
 
 (union_declaration
+  (comment)* @doc
+  .
   (function_declaration
-    name: (identifier) @name) @definition.method)
+    name: (identifier) @name) @definition.method
+  (#strip! @doc "^///?\\s*")
+  (#select-adjacent! @doc @definition.method)
+)
 
 (opaque_declaration
+  (comment)* @doc
+  .
   (function_declaration
-    name: (identifier) @name) @definition.method)
+    name: (identifier) @name) @definition.method
+  (#strip! @doc "^///?\\s*")
+  (#select-adjacent! @doc @definition.method)
+)
 
 ; Function definitions
 (

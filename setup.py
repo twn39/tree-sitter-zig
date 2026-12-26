@@ -1,46 +1,42 @@
 from os import path
-from platform import system
+import shutil
 from sysconfig import get_config_var
 
 from setuptools import Extension, find_packages, setup
 from setuptools.command.bdist_wheel import bdist_wheel
 from setuptools.command.build import build
+from setuptools.command.build_ext import build_ext
 from setuptools.command.egg_info import egg_info
 
 PACKAGE_NAME = "codegraph_tree_sitter_zig"
-
-sources = [
-    f"bindings/python/{PACKAGE_NAME}/binding.c",
-    "src/parser.c",
-]
-if path.exists("src/scanner.c"):
-    sources.append("src/scanner.c")
-
-macros: list[tuple[str, str | None]] = [
-    ("PY_SSIZE_T_CLEAN", None),
-    ("TREE_SITTER_HIDE_SYMBOLS", None),
-]
-if limited_api := not get_config_var("Py_GIL_DISABLED"):
-    macros.append(("Py_LIMITED_API", "0x030A0000"))
-
-if system() != "Windows":
-    cflags = ["-std=c11", "-fvisibility=hidden"]
-else:
-    cflags = ["/std:c11", "/utf-8"]
+LIMITED_API = not get_config_var("Py_GIL_DISABLED")
 
 
 class Build(build):
     def run(self):
         if path.isdir("queries"):
             dest = path.join(self.build_lib, PACKAGE_NAME, "queries")
-            self.copy_tree("queries", dest)
+            shutil.copytree("queries", dest, dirs_exist_ok=True)
         super().run()
+
+
+class BuildExt(build_ext):
+    def build_extension(self, ext: Extension):
+        if self.compiler.compiler_type != "msvc":
+            ext.extra_compile_args = ["-std=c11", "-fvisibility=hidden"]
+        else:
+            ext.extra_compile_args = ["/std:c11", "/utf-8"]
+        if path.exists("src/scanner.c") and "src/scanner.c" not in ext.sources:
+            ext.sources.append("src/scanner.c")
+        if ext.py_limited_api and ("Py_LIMITED_API", "0x030A0000") not in ext.define_macros:
+            ext.define_macros.append(("Py_LIMITED_API", "0x030A0000"))
+        super().build_extension(ext)
 
 
 class BdistWheel(bdist_wheel):
     def get_tag(self):
         python, abi, platform = super().get_tag()
-        if python.startswith("cp") and limited_api:
+        if python.startswith("cp") and LIMITED_API:
             python, abi = "cp310", "abi3"
         return python, abi, platform
 
@@ -63,15 +59,21 @@ setup(
     ext_modules=[
         Extension(
             name="_binding",
-            sources=sources,
-            extra_compile_args=cflags,
-            define_macros=macros,
+            sources=[
+                f"bindings/python/{PACKAGE_NAME}/binding.c",
+                "src/parser.c",
+            ],
+            define_macros=[
+                ("PY_SSIZE_T_CLEAN", None),
+                ("TREE_SITTER_HIDE_SYMBOLS", None),
+            ],
             include_dirs=["src"],
-            py_limited_api=limited_api,
+            py_limited_api=LIMITED_API,
         )
     ],
     cmdclass={
         "build": Build,
+        "build_ext": BuildExt,
         "bdist_wheel": BdistWheel,
         "egg_info": EggInfo,
     },

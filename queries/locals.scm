@@ -6,7 +6,7 @@
   name: (identifier) @local.definition)
 
 (variable_declaration
-  (identifier) @local.definition)
+  name: (identifier) @local.definition)
 
 (container_field
   type: (identifier) @local.definition)

@@ -24,7 +24,14 @@ const Io = struct {
         self.assertFalse(tree.root_node.has_error)
 
     def test_bundled_queries(self):
-        self.assertIn("@function", codegraph_tree_sitter_zig.HIGHLIGHTS_QUERY)
-        self.assertIn("@definition.function", codegraph_tree_sitter_zig.TAGS_QUERY)
-        self.assertIn("@local.scope", codegraph_tree_sitter_zig.LOCALS_QUERY)
-        self.assertIn("@injection.content", codegraph_tree_sitter_zig.INJECTIONS_QUERY)
+        lang = tree_sitter.Language(codegraph_tree_sitter_zig.language())
+        queries = [
+            ("highlights", codegraph_tree_sitter_zig.HIGHLIGHTS_QUERY, "@function"),
+            ("tags", codegraph_tree_sitter_zig.TAGS_QUERY, "@definition.function"),
+            ("locals", codegraph_tree_sitter_zig.LOCALS_QUERY, "@local.scope"),
+            ("injections", codegraph_tree_sitter_zig.INJECTIONS_QUERY, "@injection.content"),
+        ]
+        for name, source, expected_capture in queries:
+            with self.subTest(query=name):
+                self.assertIn(expected_capture, source)
+                tree_sitter.Query(lang, source)

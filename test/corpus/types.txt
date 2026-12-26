@@ -12,37 +12,37 @@ const ErrIf = error{Fail}!if (cond) u32 else u64;
 
 (source_file
   (variable_declaration
-    (identifier)
-    (pointer_type
+    name: (identifier)
+    value: (pointer_type
       (if_type_expression
         condition: (identifier)
         (builtin_type)
         (builtin_type))))
   (variable_declaration
-    (identifier)
-    (slice_type
+    name: (identifier)
+    value: (slice_type
       (if_type_expression
         condition: (identifier)
         (builtin_type)
         (builtin_type))))
   (variable_declaration
-    (identifier)
-    (array_type
+    name: (identifier)
+    value: (array_type
       (integer)
       (if_type_expression
         condition: (identifier)
         (builtin_type)
         (builtin_type))))
   (variable_declaration
-    (identifier)
-    (nullable_type
+    name: (identifier)
+    value: (nullable_type
       (if_type_expression
         condition: (identifier)
         (builtin_type)
         (builtin_type))))
   (variable_declaration
-    (identifier)
-    (error_union_type
+    name: (identifier)
+    value: (error_union_type
       error: (error_set_declaration
         (identifier))
       ok: (if_type_expression
@@ -62,18 +62,18 @@ const ErrOptPtr = MyErr!?*const Config;
 
 (source_file
   (variable_declaration
-    (identifier)
-    (pointer_type
+    name: (identifier)
+    value: (pointer_type
       (nullable_type
         (builtin_type))))
   (variable_declaration
-    (identifier)
-    (nullable_type
+    name: (identifier)
+    value: (nullable_type
       (pointer_type
         (builtin_type))))
   (variable_declaration
-    (identifier)
-    (error_union_type
+    name: (identifier)
+    value: (error_union_type
       error: (identifier)
       ok: (nullable_type
         (pointer_type

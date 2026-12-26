@@ -1,0 +1,527 @@
+==================
+Packed struct with backing integer and bitfield widths
+==================
+
+const Flags = packed struct(u8) {
+    read: bool = false,
+    write: bool = false,
+    exec: bool = false,
+    reserved: u5 = 0,
+};
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (struct_declaration
+      (builtin_type)
+      (container_field
+        (identifier)
+        (builtin_type)
+        (boolean))
+      (container_field
+        (identifier)
+        (builtin_type)
+        (boolean))
+      (container_field
+        (identifier)
+        (builtin_type)
+        (boolean))
+      (container_field
+        (identifier)
+        (builtin_type)
+        (integer)))))
+
+==================
+Extern struct with field alignment and defaults
+==================
+
+const Header = extern struct {
+    magic: u32 align(4) = 0x1234,
+    len: usize,
+};
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (struct_declaration
+      (container_field
+        (identifier)
+        (builtin_type)
+        (byte_alignment
+          (integer))
+        (integer))
+      (container_field
+        (identifier)
+        (builtin_type)))))
+
+==================
+Tuple struct with comptime fields
+==================
+
+const Pair = struct {
+    comptime tag: u8 = 1,
+    i32,
+    []const u8 = "default",
+};
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (struct_declaration
+      (container_field
+        (identifier)
+        (builtin_type)
+        (integer))
+      (container_field
+        (builtin_type))
+      (container_field
+        (slice_type
+          (builtin_type))
+        (string
+          (string_content))))))
+
+==================
+Enum with explicit backing type, values, and non-exhaustive tail
+==================
+
+const Opcode = enum(u16) {
+    nop = 0,
+    add = 1,
+    sub = 2,
+    _,
+
+    pub fn isNoop(self: Opcode) bool {
+        return self == .nop;
+    }
+};
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (enum_declaration
+      (builtin_type)
+      (container_field
+        (identifier)
+        (integer))
+      (container_field
+        (identifier)
+        (integer))
+      (container_field
+        (identifier)
+        (integer))
+      (container_field
+        (identifier))
+      (function_declaration
+        (identifier)
+        (parameters
+          (parameter
+            (identifier)
+            (identifier)))
+        (builtin_type)
+        (block
+          (expression_statement
+            (return_expression
+              (binary_expression
+                (identifier)
+                (field_expression
+                  (identifier))))))))))
+
+==================
+Tagged union with explicit enum tag and methods
+==================
+
+const Expr = union(Tag) {
+    int: i64,
+    str: []const u8,
+    none: void,
+
+    pub fn isNone(self: Expr) bool {
+        return self == .none;
+    }
+};
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (union_declaration
+      (identifier)
+      (container_field
+        (identifier)
+        (builtin_type))
+      (container_field
+        (identifier)
+        (slice_type
+          (builtin_type)))
+      (container_field
+        (identifier)
+        (builtin_type))
+      (function_declaration
+        (identifier)
+        (parameters
+          (parameter
+            (identifier)
+            (identifier)))
+        (builtin_type)
+        (block
+          (expression_statement
+            (return_expression
+              (binary_expression
+                (identifier)
+                (field_expression
+                  (identifier))))))))))
+
+==================
+Extern and packed union declarations
+==================
+
+const Raw = extern union {
+    u: u32,
+    f: f32,
+};
+
+const Bits = packed union {
+    raw: u16,
+    halves: packed struct { lo: u8, hi: u8 },
+};
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (union_declaration
+      (container_field
+        (identifier)
+        (builtin_type))
+      (container_field
+        (identifier)
+        (builtin_type))))
+  (variable_declaration
+    (identifier)
+    (union_declaration
+      (container_field
+        (identifier)
+        (builtin_type))
+      (container_field
+        (identifier)
+        (struct_declaration
+          (container_field
+            (identifier)
+            (builtin_type))
+          (container_field
+            (identifier)
+            (builtin_type)))))))
+
+==================
+Opaque declaration with methods and constants
+==================
+
+const FileHandle = opaque {
+    pub const invalid_fd: i32 = -1;
+
+    pub extern fn close(self: *FileHandle) void;
+};
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (opaque_declaration
+      (variable_declaration
+        (identifier)
+        (builtin_type)
+        (unary_expression
+          (integer)))
+      (function_declaration
+        (identifier)
+        (parameters
+          (parameter
+            (identifier)
+            (pointer_type
+              (identifier))))
+        (builtin_type)))))
+
+==================
+Container-level comptime block and test declarations
+==================
+
+const S = struct {
+    comptime {
+        _ = @sizeOf(S);
+    }
+
+    test "named test" {
+        const x = 1;
+        _ = x;
+    }
+
+    test {
+        _ = S;
+    }
+};
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (struct_declaration
+      (comptime_declaration
+        (block
+          (variable_declaration
+            (identifier)
+            (builtin_function
+              (builtin_identifier)
+              (arguments
+                (identifier))))))
+      (test_declaration
+        (string
+          (string_content))
+        (block
+          (variable_declaration
+            (identifier)
+            (integer))
+          (variable_declaration
+            (identifier)
+            (identifier))))
+      (test_declaration
+        (block
+          (variable_declaration
+            (identifier)
+            (identifier)))))))
+
+==================
+Usingnamespace and container doc comments
+==================
+
+//! Top-level container doc
+const M = struct {
+    /// Field doc
+    value: u32,
+    pub usingnamespace Other;
+};
+
+---
+
+(source_file
+  (comment)
+  (variable_declaration
+    (identifier)
+    (struct_declaration
+      (comment)
+      (container_field
+        (identifier)
+        (builtin_type))
+      (using_namespace_declaration
+        (identifier)))))
+
+==================
+Struct and anonymous tuple initializers
+==================
+
+fn make() Point {
+    const a = Point{ .x = 1, .y = 2 };
+    const b: Point = .{ .x = a.x, .y = a.y };
+    const tuple = .{ 1, "two", true };
+    _ = tuple;
+    return b;
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (identifier)
+    (block
+      (variable_declaration
+        (identifier)
+        (struct_initializer
+          (identifier)
+          (initializer_list
+            (assignment_expression
+              (field_expression
+                (identifier))
+              (integer))
+            (assignment_expression
+              (field_expression
+                (identifier))
+              (integer)))))
+      (variable_declaration
+        (identifier)
+        (identifier)
+        (anonymous_struct_initializer
+          (initializer_list
+            (assignment_expression
+              (field_expression
+                (identifier))
+              (field_expression
+                (identifier)
+                (identifier)))
+            (assignment_expression
+              (field_expression
+                (identifier))
+              (field_expression
+                (identifier)
+                (identifier))))))
+      (variable_declaration
+        (identifier)
+        (anonymous_struct_initializer
+          (initializer_list
+            (integer)
+            (string
+              (string_content))
+            (boolean))))
+      (variable_declaration
+        (identifier)
+        (identifier))
+      (expression_statement
+        (return_expression
+          (identifier))))))
+
+==================
+Generic function returning struct type
+==================
+
+pub fn ArrayList(comptime T: type) type {
+    return struct {
+        items: []T,
+        capacity: usize,
+
+        const Self = @This();
+
+        pub fn len(self: Self) usize {
+            return self.items.len;
+        }
+    };
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (builtin_type)))
+    (builtin_type)
+    (block
+      (expression_statement
+        (return_expression
+          (struct_declaration
+            (container_field
+              (identifier)
+              (slice_type
+                (identifier)))
+            (container_field
+              (identifier)
+              (builtin_type))
+            (variable_declaration
+              (identifier)
+              (builtin_function
+                (builtin_identifier)
+                (arguments)))
+            (function_declaration
+              (identifier)
+              (parameters
+                (parameter
+                  (identifier)
+                  (identifier)))
+              (builtin_type)
+              (block
+                (expression_statement
+                  (return_expression
+                    (field_expression
+                      (field_expression
+                        (identifier)
+                        (identifier))
+                      (identifier))))))))))))
+
+==================
+Variable declarations with modifiers, alignment, addrspace, and linksection
+==================
+
+pub export threadlocal var counter: u64 align(8) addrspace(.generic) linksection(".bss") = 0;
+extern "c" const errno_val: c_int;
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (builtin_type)
+    (byte_alignment
+      (integer))
+    (address_space
+      (field_expression
+        (identifier)))
+    (link_section
+      (string
+        (string_content)))
+    (integer))
+  (variable_declaration
+    (string
+      (string_content))
+    (identifier)
+    (builtin_type)))
+
+==================
+Function qualifiers, calling conventions, and varargs
+==================
+
+pub inline fn fast(noalias dst: [*]u8, comptime n: usize) callconv(.c) void {
+    _ = dst;
+    _ = n;
+}
+
+extern "c" fn printf(fmt: [*:0]const u8, ...) c_int;
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (pointer_type
+          (builtin_type)))
+      (parameter
+        (identifier)
+        (builtin_type)))
+    (calling_convention
+      (field_expression
+        (identifier)))
+    (builtin_type)
+    (block
+      (variable_declaration
+        (identifier)
+        (identifier))
+      (variable_declaration
+        (identifier)
+        (identifier))))
+  (function_declaration
+    (string
+      (string_content))
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (pointer_type
+          (integer)
+          (builtin_type)))
+      (parameter))
+    (builtin_type)))

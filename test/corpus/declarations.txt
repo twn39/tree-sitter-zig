@@ -38,8 +38,8 @@ const AnonymousErrorField = struct { error{Foo} };
 
 (source_file
   (variable_declaration
-    (identifier)
-    (union_declaration
+    name: (identifier)
+    value: (union_declaration
       (container_field
         name: (identifier))
       (container_field
@@ -48,8 +48,8 @@ const AnonymousErrorField = struct { error{Foo} };
           (identifier)
           (identifier)))))
   (variable_declaration
-    (identifier)
-    (struct_declaration
+    name: (identifier)
+    value: (struct_declaration
       (container_field
         name: (error_set_declaration
           (identifier))))))
@@ -75,8 +75,8 @@ const UwTable = enum { none, sync, async };
 
 (source_file
   (variable_declaration
-    (identifier)
-    (struct_declaration
+    name: (identifier)
+    value: (struct_declaration
       (container_field
         name: (identifier)
         type: (builtin_type))
@@ -85,17 +85,17 @@ const UwTable = enum { none, sync, async };
         type: (builtin_type))
       (function_declaration
         name: (identifier)
-        (parameters
+        parameters: (parameters
           (parameter
             name: (identifier)
             type: (builtin_type)))
         type: (identifier)
         body: (block
           (variable_declaration
-            (identifier)
+            name: (identifier)
             (identifier))
           (variable_declaration
-            (identifier)
+            name: (identifier)
             (identifier))
           (expression_statement
             (return_expression
@@ -110,8 +110,8 @@ const UwTable = enum { none, sync, async };
                       member: (identifier))
                     right: (identifier))))))))))
   (variable_declaration
-    (identifier)
-    (enum_declaration
+    name: (identifier)
+    value: (enum_declaration
       (container_field
         name: (identifier))
       (container_field
@@ -133,11 +133,11 @@ fn run() void {
 (source_file
   (function_declaration
     name: (identifier)
-    (parameters)
+    parameters: (parameters)
     type: (builtin_type)
     body: (block
       (variable_declaration
-        (identifier)
+        name: (identifier)
         (async_expression
           (call_expression
             function: (identifier)
@@ -157,7 +157,7 @@ extern fn tree_sitter_zig() callconv(.c) *const anyopaque;
 (source_file
   (function_declaration
     name: (identifier)
-    (parameters)
+    parameters: (parameters)
     (calling_convention
       (field_expression
         member: (identifier)))
@@ -175,18 +175,18 @@ const Helper = @import("utils.zig").Helper;
 
 (source_file
   (variable_declaration
-    (identifier)
-    (builtin_function
-      (builtin_identifier)
-      (arguments
+    name: (identifier)
+    value: (builtin_function
+      function: (builtin_identifier)
+      arguments: (arguments
         (string
           (string_content)))))
   (variable_declaration
-    (identifier)
-    (field_expression
+    name: (identifier)
+    value: (field_expression
       object: (builtin_function
-        (builtin_identifier)
-        (arguments
+        function: (builtin_identifier)
+        arguments: (arguments
           (string
             (string_content))))
       member: (identifier))))
@@ -207,14 +207,14 @@ pub const Outer = struct {
 
 (source_file
   (variable_declaration
-    (identifier)
-    (struct_declaration
+    name: (identifier)
+    value: (struct_declaration
       (variable_declaration
-        (identifier)
-        (struct_declaration
+        name: (identifier)
+        value: (struct_declaration
           (function_declaration
             name: (identifier)
-            (parameters
+            parameters: (parameters
               (parameter
                 name: (identifier)
                 type: (pointer_type

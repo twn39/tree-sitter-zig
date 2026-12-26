@@ -40,6 +40,13 @@ const Handle = opaque {
     }
 };
 
+/// I/O error set
+const IoError = error{
+//    ^ definition.class
+    EndOfStream,
+    OutOfMemory,
+};
+
 /// Top-level helper
 pub fn main() void {
 //     ^ definition.function
