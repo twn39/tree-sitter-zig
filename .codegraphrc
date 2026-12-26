@@ -1,0 +1,18 @@
+{
+  "exclude": [
+    "src",
+    "third_party",
+    "target",
+    "zig-out",
+    "zig-cache",
+    ".zig-cache",
+    "prebuilds"
+  ],
+  "output": ".codegraph",
+  "cache": true,
+  "exclude_tests_from_clustering": true,
+  "component_naming": "hybrid",
+  "min_internal_resolve_rate": 0.9,
+  "strict": false,
+  "report_language": "en"
+}

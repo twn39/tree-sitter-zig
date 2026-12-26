@@ -27,10 +27,10 @@ jobs:
         with:
           install-lib: false
       - name: Run tests
-        uses: tree-sitter/parser-test-action@v2
+        uses: tree-sitter/parser-test-action@v3
         with:
           test-rust: true
-          test-node: false
+          test-node: true
           test-python: false
           test-go: false
           test-swift: false
@@ -45,39 +45,6 @@ jobs:
             !examples/zig/doc/langref/Assembly Syntax Explained.zig
             !examples/zig/doc/langref/inline_assembly.zig
             !examples/zig/doc/langref/var_must_be_initialized.zig
-            !examples/zig/lib/compiler_rt/aarch64_outline_atomics.zig
-            !examples/zig/lib/compiler_rt/arm.zig
-            !examples/zig/lib/compiler_rt/atomics.zig
-            !examples/zig/lib/compiler_rt/clear_cache.zig
-            !examples/zig/lib/std/Thread.zig
-            !examples/zig/lib/std/builtin.zig
-            !examples/zig/lib/std/debug/SelfInfo.zig
-            !examples/zig/lib/std/debug.zig
-            !examples/zig/lib/std/mem.zig
-            !examples/zig/lib/std/os/linux/aarch64.zig
-            !examples/zig/lib/std/os/linux/arm.zig
-            !examples/zig/lib/std/os/linux/hexagon.zig
-            !examples/zig/lib/std/os/linux/loongarch64.zig
-            !examples/zig/lib/std/os/linux/m68k.zig
-            !examples/zig/lib/std/os/linux/mips.zig
-            !examples/zig/lib/std/os/linux/mips64.zig
-            !examples/zig/lib/std/os/linux/powerpc.zig
-            !examples/zig/lib/std/os/linux/powerpc64.zig
-            !examples/zig/lib/std/os/linux/riscv32.zig
-            !examples/zig/lib/std/os/linux/riscv64.zig
-            !examples/zig/lib/std/os/linux/s390x.zig
-            !examples/zig/lib/std/os/linux/sparc64.zig
-            !examples/zig/lib/std/os/linux/thumb.zig
-            !examples/zig/lib/std/os/linux/tls.zig
-            !examples/zig/lib/std/os/linux/x86.zig
-            !examples/zig/lib/std/os/linux/x86_64.zig
-            !examples/zig/lib/std/os/plan9/x86_64.zig
-            !examples/zig/lib/std/pie.zig
-            !examples/zig/lib/std/valgrind.zig
-            !examples/zig/lib/std/zig/llvm/Builder.zig
-            !examples/zig/lib/std/zig/system/x86.zig
-            !examples/zig/lib/std/zon/Serializer.zig
-            !examples/zig/lib/std/zon/parse.zig
             !examples/zig/src/Compilation.zig
             !examples/zig/test/behavior/asm.zig
             !examples/zig/test/cases/llvm/f_segment_address_space_reading_and_writing.zig
@@ -156,3 +123,18 @@ jobs:
 
       - name: Check queries
         run: ./ts_query_ls check -f queries/
+
+  zig:
+    name: Test Zig binding
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Zig
+        uses: mlugg/setup-zig@v2
+        with:
+          version: 0.15.1
+
+      - name: Run Zig tests
+        run: zig build test

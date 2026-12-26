@@ -243,7 +243,7 @@ module.exports = grammar({
       'struct',
       optional(seq('(', $.expression, ')')),
       '{',
-      $._container_members,
+      optional($._container_members),
       '}',
     ),
 
@@ -251,7 +251,7 @@ module.exports = grammar({
       optional(choice('extern', 'packed')),
       'opaque',
       '{',
-      $._container_members,
+      optional($._container_members),
       '}',
     ),
 
@@ -260,7 +260,7 @@ module.exports = grammar({
       'enum',
       optional(seq('(', $.expression, ')')),
       '{',
-      $._container_members,
+      optional($._container_members),
       '}',
     ),
 
@@ -276,7 +276,7 @@ module.exports = grammar({
         ')',
       )),
       '{',
-      $._container_members,
+      optional($._container_members),
       '}',
     ),
 
@@ -454,7 +454,17 @@ module.exports = grammar({
       $.expression,
       ')',
     ),
-    asm_clobbers: $ => seq(':', optionalCommaSep(choice($.string, $.multiline_string))),
+    asm_clobbers: $ => seq(
+      ':',
+      optional(choice(
+        $.expression,
+        seq(
+          choice($.string, $.multiline_string),
+          ',',
+          optionalCommaSep(choice($.string, $.multiline_string)),
+        ),
+      )),
+    ),
 
     if_expression: $ => prec.right(seq(
       $._if_prefix,
@@ -538,9 +548,9 @@ module.exports = grammar({
 
     comptime_expression: $ => prec.right(seq('comptime', $.expression)),
 
-    async_expression: $ => prec.right(seq('async', $.expression)),
+    async_expression: $ => prec.right(PREC.CONDITIONAL, seq('async', $.expression)),
 
-    await_expression: $ => prec.right(seq('await', $.expression)),
+    await_expression: $ => prec.right(PREC.CONDITIONAL, seq('await', $.expression)),
 
     nosuspend_expression: $ => prec.right(seq('nosuspend', $.expression)),
 
@@ -595,7 +605,6 @@ module.exports = grammar({
       $.anonymous_struct_initializer,
       $.struct_initializer,
       $.labeled_type_expression,
-      $.error_set_declaration,
       $.parenthesized_expression,
       $.primary_type_expression,
     )),
@@ -621,6 +630,7 @@ module.exports = grammar({
       $.integer,
       $.boolean,
       $.error_type,
+      $.error_set_declaration,
       'anyframe',
       'unreachable',
       'undefined',
@@ -643,7 +653,7 @@ module.exports = grammar({
     anyframe_type: $ => prec(1, seq(
       'anyframe',
       '->',
-      $.type_expression,
+      choice($.type_expression, $.if_type_expression, $.comptime_type_expression),
     )),
 
     slice_type: $ => prec.right(1, seq(
@@ -660,7 +670,7 @@ module.exports = grammar({
         'volatile',
         'allowzero',
       )),
-      $.type_expression,
+      choice($.type_expression, $.if_type_expression, $.comptime_type_expression),
     )),
 
     pointer_type: $ => prec.right(1, seq(
@@ -686,7 +696,7 @@ module.exports = grammar({
         'volatile',
         'allowzero',
       )),
-      $.type_expression,
+      choice($.type_expression, $.if_type_expression, $.comptime_type_expression),
     )),
 
     array_type: $ => prec(1, seq(
@@ -694,13 +704,13 @@ module.exports = grammar({
       $.expression,
       optional(seq(':', $.expression)),
       ']',
-      $.type_expression,
+      choice($.type_expression, $.if_type_expression, $.comptime_type_expression),
     )),
 
     error_union_type: $ => prec.right(2, seq(
       optional(field('error', $.type_expression)),
       '!',
-      field('ok', $.type_expression),
+      field('ok', choice($.type_expression, $.if_type_expression, $.comptime_type_expression)),
     )),
 
     field_expression: $ => prec(PREC.MEMBER, seq(
@@ -849,7 +859,7 @@ module.exports = grammar({
 
     builtin_identifier: _ => /@[A-Za-z_][A-Za-z0-9_]*/,
 
-    identifier: $ => choice($._identifier, seq('@', $.string)),
+    identifier: $ => choice($._identifier, seq('@', $.string), 'async', 'await'),
     _identifier: _ => /[A-Za-z_][A-Za-z0-9_]*/,
     _reserved_identifier: _ => choice(
       'undefined',

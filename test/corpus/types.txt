@@ -1,0 +1,51 @@
+==================
+Conditional and comptime types after type prefixes
+==================
+
+const PtrIf = *if (cond) u32 else u64;
+const SliceIf = []const if (cond) u8 else u16;
+const ArrayIf = [4]if (cond) i32 else i64;
+const NullableIf = ?if (cond) u32 else u64;
+const ErrIf = error{Fail}!if (cond) u32 else u64;
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (pointer_type
+      (if_type_expression
+        condition: (identifier)
+        (builtin_type)
+        (builtin_type))))
+  (variable_declaration
+    (identifier)
+    (slice_type
+      (if_type_expression
+        condition: (identifier)
+        (builtin_type)
+        (builtin_type))))
+  (variable_declaration
+    (identifier)
+    (array_type
+      (integer)
+      (if_type_expression
+        condition: (identifier)
+        (builtin_type)
+        (builtin_type))))
+  (variable_declaration
+    (identifier)
+    (nullable_type
+      (if_type_expression
+        condition: (identifier)
+        (builtin_type)
+        (builtin_type))))
+  (variable_declaration
+    (identifier)
+    (error_union_type
+      error: (error_set_declaration
+        (identifier))
+      ok: (if_type_expression
+        condition: (identifier)
+        (builtin_type)
+        (builtin_type)))))

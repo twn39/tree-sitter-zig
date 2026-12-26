@@ -14,4 +14,9 @@ test "can load grammar" {
 
     try testing.expectEqual(void{}, parser.setLanguage(lang));
     try testing.expectEqual(lang, parser.getLanguage());
+
+    const source = "pub fn add(a: i32, b: i32) i32 { return a + b; }\n";
+    const tree = parser.parseString(source, null).?;
+    defer tree.destroy();
+    try testing.expect(!tree.rootNode().hasError());
 }

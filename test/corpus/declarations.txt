@@ -1,0 +1,147 @@
+==================
+Empty containers
+==================
+
+const EmptyStruct = struct {};
+const EmptyEnum = enum {};
+const EmptyUnion = union {};
+const EmptyOpaque = opaque {};
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (struct_declaration))
+  (variable_declaration
+    (identifier)
+    (enum_declaration))
+  (variable_declaration
+    (identifier)
+    (union_declaration))
+  (variable_declaration
+    (identifier)
+    (opaque_declaration)))
+
+==================
+Container field with error set type
+==================
+
+pub const StartFailure = union(enum) {
+    unstarted,
+    spawn_worker: error{ ConcurrencyUnavailable, OutOfMemory },
+};
+
+const AnonymousErrorField = struct { error{Foo} };
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (union_declaration
+      (container_field
+        name: (identifier))
+      (container_field
+        name: (identifier)
+        type: (error_set_declaration
+          (identifier)
+          (identifier)))))
+  (variable_declaration
+    (identifier)
+    (struct_declaration
+      (container_field
+        name: (error_set_declaration
+          (identifier))))))
+
+==================
+Async and await as identifiers (Zig 0.15+)
+==================
+
+const IoVtable = struct {
+    async: u32,
+    await: u32,
+
+    pub fn init(async_val: u32) IoVtable {
+        const async = async_val;
+        const await = async;
+        return .{ .async = async, .await = await };
+    }
+};
+
+const UwTable = enum { none, sync, async };
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (struct_declaration
+      (container_field
+        name: (identifier)
+        type: (builtin_type))
+      (container_field
+        name: (identifier)
+        type: (builtin_type))
+      (function_declaration
+        name: (identifier)
+        (parameters
+          (parameter
+            name: (identifier)
+            type: (builtin_type)))
+        type: (identifier)
+        body: (block
+          (variable_declaration
+            (identifier)
+            (identifier))
+          (variable_declaration
+            (identifier)
+            (identifier))
+          (expression_statement
+            (return_expression
+              (anonymous_struct_initializer
+                (initializer_list
+                  (assignment_expression
+                    left: (field_expression
+                      member: (identifier))
+                    right: (identifier))
+                  (assignment_expression
+                    left: (field_expression
+                      member: (identifier))
+                    right: (identifier))))))))))
+  (variable_declaration
+    (identifier)
+    (enum_declaration
+      (container_field
+        name: (identifier))
+      (container_field
+        name: (identifier))
+      (container_field
+        name: (identifier)))))
+
+==================
+Legacy async and await expressions
+==================
+
+fn run() void {
+    var frame = async work();
+    await frame;
+}
+
+---
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (parameters)
+    type: (builtin_type)
+    body: (block
+      (variable_declaration
+        (identifier)
+        (async_expression
+          (call_expression
+            function: (identifier)
+            arguments: (arguments))))
+      (expression_statement
+        (await_expression
+          (identifier))))))
