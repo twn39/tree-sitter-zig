@@ -1,29 +1,58 @@
 [build-system]
-requires = ["setuptools>=62.4.0", "wheel"]
+requires = ["setuptools>=77.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "codegraph-tree-sitter-zig"
-description = "Zig grammar for tree-sitter (maintained for codegraph-gen with Zig 0.15-0.17 support)"
 version = "1.2.0"
-keywords = ["incremental", "parsing", "tree-sitter", "zig", "codegraph"]
+description = "Zig grammar for tree-sitter (ABI 15, Zig 0.15-0.17 support) maintained for codegraph-gen"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "twn39", email = "twn39@163.com" },
+]
+maintainers = [
+  { name = "twn39", email = "twn39@163.com" },
+]
+keywords = [
+  "tree-sitter",
+  "zig",
+  "parser",
+  "grammar",
+  "incremental",
+  "ast",
+  "syntax-highlighting",
+  "codegraph",
+]
 classifiers = [
+  "Development Status :: 5 - Production/Stable",
   "Intended Audience :: Developers",
+  "Operating System :: MacOS",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: C",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: Implementation :: CPython",
   "Topic :: Software Development :: Compilers",
+  "Topic :: Software Development :: Libraries :: Python Modules",
   "Topic :: Text Processing :: Linguistic",
   "Typing :: Typed",
 ]
-authors = [
-  { name = "twn39", email = "twn39@163.com" },
-  { name = "Amaan Qureshi", email = "amaanq12@gmail.com" },
-]
-requires-python = ">=3.10"
-license.text = "MIT"
-readme = "README.md"
 
 [project.urls]
 Homepage = "https://github.com/twn39/tree-sitter-zig"
+Documentation = "https://github.com/twn39/tree-sitter-zig#readme"
 Repository = "https://github.com/twn39/tree-sitter-zig"
+Issues = "https://github.com/twn39/tree-sitter-zig/issues"
+Changelog = "https://github.com/twn39/tree-sitter-zig/releases"
 
 [project.optional-dependencies]
 core = ["tree-sitter>=0.23.0"]
