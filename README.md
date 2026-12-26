@@ -2,10 +2,9 @@
 
 [![PyPI][pypi]](https://pypi.org/project/codegraph-tree-sitter-zig)
 [![Crates.io][crates]](https://crates.io/crates/codegraph-tree-sitter-zig)
-[![npm][npm]](https://www.npmjs.com/package/codegraph-tree-sitter-zig)
 [![License: MIT][license]](LICENSE)
 
-[Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for [Zig](https://ziglang.org/) (ABI 15), maintained for [codegraph-gen](https://github.com/twn39/codegraph-gen) with full Zig 0.15–0.17 syntax support and first-class Python, Rust, Node.js, and Zig bindings.
+[Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for [Zig](https://ziglang.org/) (ABI 15), maintained for [codegraph-gen](https://github.com/twn39/codegraph-gen) with full Zig 0.15–0.17 syntax support and first-class Python, Rust, and Zig bindings.
 
 Forked from [tree-sitter-grammars/tree-sitter-zig](https://github.com/tree-sitter-grammars/tree-sitter-zig).
 
@@ -76,23 +75,6 @@ assert!(!tree.root_node().has_error());
 let _query = tree_sitter::Query::new(&language, codegraph_tree_sitter_zig::TAGS_QUERY).unwrap();
 ```
 
-### Node.js
-
-```sh
-npm install codegraph-tree-sitter-zig tree-sitter
-```
-
-```js
-const Parser = require("tree-sitter");
-const Zig = require("codegraph-tree-sitter-zig");
-
-const parser = new Parser();
-parser.setLanguage(Zig);
-
-const tree = parser.parse("pub fn add(a: i32, b: i32) i32 { return a + b; }\n");
-console.log(tree.rootNode.toString());
-```
-
 ### Zig
 
 Supports Zig `0.15.x`:
@@ -149,6 +131,5 @@ uv build
 MIT — see [LICENSE](LICENSE).
 
 [pypi]: https://img.shields.io/pypi/v/codegraph-tree-sitter-zig?logo=pypi&logoColor=ffd242
-[npm]: https://img.shields.io/npm/v/codegraph-tree-sitter-zig?logo=npm
 [crates]: https://img.shields.io/crates/v/codegraph-tree-sitter-zig?logo=rust
 [license]: https://img.shields.io/badge/license-MIT-blue
