@@ -56,9 +56,36 @@ mod tests {
             .set_language(&super::LANGUAGE.into())
             .expect("Error loading Zig parser");
 
-        let tree = parser
-            .parse("pub fn add(a: i32, b: i32) i32 { return a + b; }\n", None)
-            .expect("Failed to parse Zig source");
+        let code = r#"
+pub const Empty = struct {};
+
+pub const State = struct {
+    err: error{OutOfMemory},
+    async: bool,
+
+    pub fn ptr(self: *const State) *if (true) u32 else u64 {
+        _ = self;
+        asm volatile ("nop" ::: .{ .memory = true });
+        unreachable;
+    }
+};
+"#;
+        let tree = parser.parse(code, None).expect("Failed to parse Zig source");
         assert!(!tree.root_node().has_error());
+    }
+
+    #[test]
+    fn test_bundled_queries_compile() {
+        let language: tree_sitter::Language = super::LANGUAGE.into();
+        for (name, src) in [
+            ("highlights", super::HIGHLIGHTS_QUERY),
+            ("injections", super::INJECTIONS_QUERY),
+            ("locals", super::LOCALS_QUERY),
+            ("tags", super::TAGS_QUERY),
+        ] {
+            assert!(!src.is_empty(), "{name} query should not be empty");
+            tree_sitter::Query::new(&language, src)
+                .unwrap_or_else(|err| panic!("failed to compile {name} query: {err}"));
+        }
     }
 }

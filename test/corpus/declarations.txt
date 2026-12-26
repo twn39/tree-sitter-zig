@@ -145,3 +145,82 @@ fn run() void {
       (expression_statement
         (await_expression
           (identifier))))))
+
+==================
+Extern function declaration without body
+==================
+
+extern fn tree_sitter_zig() callconv(.c) *const anyopaque;
+
+---
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (parameters)
+    (calling_convention
+      (field_expression
+        member: (identifier)))
+    type: (pointer_type
+      (builtin_type))))
+
+==================
+Imports and member selection
+==================
+
+const std = @import("std");
+const Helper = @import("utils.zig").Helper;
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (builtin_function
+      (builtin_identifier)
+      (arguments
+        (string
+          (string_content)))))
+  (variable_declaration
+    (identifier)
+    (field_expression
+      object: (builtin_function
+        (builtin_identifier)
+        (arguments
+          (string
+            (string_content))))
+      member: (identifier))))
+
+==================
+Nested container types and methods
+==================
+
+pub const Outer = struct {
+    pub const Inner = struct {
+        pub fn run(self: *const Inner) void {
+            _ = self;
+        }
+    };
+};
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (struct_declaration
+      (variable_declaration
+        (identifier)
+        (struct_declaration
+          (function_declaration
+            name: (identifier)
+            (parameters
+              (parameter
+                name: (identifier)
+                type: (pointer_type
+                  (identifier))))
+            type: (builtin_type)
+            body: (block
+              (variable_declaration
+                (identifier)
+                (identifier)))))))))

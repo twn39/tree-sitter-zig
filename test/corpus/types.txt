@@ -49,3 +49,65 @@ const ErrIf = error{Fail}!if (cond) u32 else u64;
         condition: (identifier)
         (builtin_type)
         (builtin_type)))))
+
+==================
+Pointer and optional nesting precedence
+==================
+
+const PtrToOpt = *const ?u8;
+const OptPtr = ?*const u8;
+const ErrOptPtr = MyErr!?*const Config;
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (pointer_type
+      (nullable_type
+        (builtin_type))))
+  (variable_declaration
+    (identifier)
+    (nullable_type
+      (pointer_type
+        (builtin_type))))
+  (variable_declaration
+    (identifier)
+    (error_union_type
+      error: (identifier)
+      ok: (nullable_type
+        (pointer_type
+          (identifier))))))
+
+==================
+Sentinel slices and qualified pointers
+==================
+
+const ZStr = [:0]const u8;
+const Multi = [*]align(8) volatile u32;
+const CPtr = [*c]const u8;
+const ArrSent = [4:0]u8;
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (slice_type
+      (integer)
+      (builtin_type)))
+  (variable_declaration
+    (identifier)
+    (pointer_type
+      (integer)
+      (builtin_type)))
+  (variable_declaration
+    (identifier)
+    (pointer_type
+      (builtin_type)))
+  (variable_declaration
+    (identifier)
+    (array_type
+      (integer)
+      (integer)
+      (builtin_type))))

@@ -1,0 +1,300 @@
+==================
+Operator precedence and associativity
+==================
+
+fn calc(a: i32, b: i32, c: i32) i32 {
+    const x = a + b * c;
+    const y = a == b and c != 0 or a < c;
+    const z = a orelse b catch c;
+    return x + y + z;
+}
+
+---
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (parameters
+      (parameter
+        name: (identifier)
+        type: (builtin_type))
+      (parameter
+        name: (identifier)
+        type: (builtin_type))
+      (parameter
+        name: (identifier)
+        type: (builtin_type)))
+    type: (builtin_type)
+    body: (block
+      (variable_declaration
+        (identifier)
+        (binary_expression
+          left: (identifier)
+          right: (binary_expression
+            left: (identifier)
+            right: (identifier))))
+      (variable_declaration
+        (identifier)
+        (binary_expression
+          left: (binary_expression
+            left: (binary_expression
+              left: (identifier)
+              right: (identifier))
+            right: (binary_expression
+              left: (identifier)
+              right: (integer)))
+          right: (binary_expression
+            left: (identifier)
+            right: (identifier))))
+      (variable_declaration
+        (identifier)
+        (catch_expression
+          (binary_expression
+            left: (identifier)
+            right: (identifier))
+          (identifier)))
+      (expression_statement
+        (return_expression
+          (binary_expression
+            left: (binary_expression
+              left: (identifier)
+              right: (identifier))
+            right: (identifier)))))))
+
+==================
+If expression with pointer payload capture
+==================
+
+fn deref(opt: ?i32) i32 {
+    return if (opt) |*v| v.* else 0;
+}
+
+---
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (parameters
+      (parameter
+        name: (identifier)
+        type: (nullable_type
+          (builtin_type))))
+    type: (builtin_type)
+    body: (block
+      (expression_statement
+        (return_expression
+          (if_expression
+            condition: (identifier)
+            (payload
+              (identifier))
+            (dereference_expression
+              (identifier))
+            (integer)))))))
+
+==================
+Multi-input for loop with multiple captures
+==================
+
+fn zip(a: []const u8, b: []const u8) void {
+    for (a, b, 0..) |x, y, i| {
+        _ = .{ x, y, i };
+    }
+}
+
+---
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (parameters
+      (parameter
+        name: (identifier)
+        type: (slice_type
+          (builtin_type)))
+      (parameter
+        name: (identifier)
+        type: (slice_type
+          (builtin_type))))
+    type: (builtin_type)
+    body: (block
+      (labeled_statement
+        (for_statement
+          (identifier)
+          (identifier)
+          (range_expression
+            left: (integer))
+          (payload
+            (identifier)
+            (identifier)
+            (identifier))
+          body: (block_expression
+            (block
+              (variable_declaration
+                (identifier)
+                (anonymous_struct_initializer
+                  (initializer_list
+                    (identifier)
+                    (identifier)
+                    (identifier)))))))))))
+
+==================
+While loop with continue expression and else
+==================
+
+fn find(limit: usize) usize {
+    var i: usize = 0;
+    return while (i < limit) : (i += 1) {
+        if (i == 5) break i;
+    } else 0;
+}
+
+---
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (parameters
+      (parameter
+        name: (identifier)
+        type: (builtin_type)))
+    type: (builtin_type)
+    body: (block
+      (variable_declaration
+        (identifier)
+        type: (builtin_type)
+        (integer))
+      (expression_statement
+        (return_expression
+          (while_expression
+            condition: (binary_expression
+              left: (identifier)
+              right: (identifier))
+            (assignment_expression
+              left: (identifier)
+              right: (integer))
+            (block
+              (if_statement
+                condition: (binary_expression
+                  left: (identifier)
+                  right: (integer))
+                body: (break_expression
+                  (identifier))))
+            (integer)))))))
+
+==================
+Switch expression with ranges and multi-value prongs
+==================
+
+fn classify(x: u8) u8 {
+    return switch (x) {
+        0...9 => 1,
+        10, 20 => 2,
+        else => 3,
+    };
+}
+
+---
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (parameters
+      (parameter
+        name: (identifier)
+        type: (builtin_type)))
+    type: (builtin_type)
+    body: (block
+      (expression_statement
+        (return_expression
+          (switch_expression
+            (identifier)
+            (switch_case
+              (integer)
+              (integer)
+              (integer))
+            (switch_case
+              (integer)
+              (integer)
+              (integer))
+            (switch_case
+              (integer))))))))
+
+==================
+Defer, errdefer with payload, and labeled block
+==================
+
+fn scoped() !i32 {
+    defer cleanup();
+    errdefer |err| log(err);
+    const val = blk: {
+        break :blk 42;
+    };
+    return val;
+}
+
+---
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (parameters)
+    type: (error_union_type
+      ok: (builtin_type))
+    body: (block
+      (defer_statement
+        (expression_statement
+          (call_expression
+            function: (identifier)
+            arguments: (arguments))))
+      (errdefer_statement
+        (payload
+          (identifier))
+        (expression_statement
+          (call_expression
+            function: (identifier)
+            arguments: (arguments
+              (identifier)))))
+      (variable_declaration
+        (identifier)
+        (labeled_type_expression
+          (block_label
+            (identifier))
+          (block
+            (expression_statement
+              (break_expression
+                (break_label
+                  (identifier))
+                (integer))))))
+      (expression_statement
+        (return_expression
+          (identifier))))))
+
+==================
+Multiline strings, extended identifiers, and numeric literals
+==================
+
+const @"my field" = 0xdead_beef;
+const bits = 0b1010_0101;
+const rate = 1_000.5e-2;
+const text =
+    \\hello
+    \\world
+;
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier
+      (string
+        (string_content)))
+    (integer))
+  (variable_declaration
+    (identifier)
+    (integer))
+  (variable_declaration
+    (identifier)
+    (float))
+  (variable_declaration
+    (identifier)
+    (multiline_string)))

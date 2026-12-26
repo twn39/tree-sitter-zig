@@ -18,15 +18,11 @@
   "metadata": {
     "version": "1.2.0",
     "license": "MIT",
-    "description": "Zig grammar for tree-sitter (codegraph-tree-sitter-zig)",
+    "description": "Zig grammar for tree-sitter (ABI 15, Zig 0.15-0.17 support) maintained for codegraph-gen",
     "authors": [
       {
         "name": "twn39",
         "email": "twn39@163.com"
-      },
-      {
-        "name": "Amaan Qureshi",
-        "email": "amaanq12@gmail.com"
       }
     ],
     "links": {

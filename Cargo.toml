@@ -1,14 +1,17 @@
 [package]
 name = "codegraph-tree-sitter-zig"
-description = "Zig grammar for tree-sitter (maintained for codegraph-gen with Zig 0.15-0.17 support)"
+description = "Zig grammar for tree-sitter (ABI 15, Zig 0.15-0.17 support) maintained for codegraph-gen"
 version = "1.2.0"
-authors = ["twn39 <twn39@163.com>", "Amaan Qureshi <amaanq12@gmail.com>"]
+authors = ["twn39 <twn39@163.com>"]
 license = "MIT"
 readme = "README.md"
-keywords = ["incremental", "parsing", "tree-sitter", "zig", "codegraph"]
-categories = ["parser-implementations", "parsing", "text-editors"]
+homepage = "https://github.com/twn39/tree-sitter-zig"
+documentation = "https://docs.rs/codegraph-tree-sitter-zig"
 repository = "https://github.com/twn39/tree-sitter-zig"
+keywords = ["tree-sitter", "zig", "parser", "incremental", "codegraph"]
+categories = ["parser-implementations", "parsing", "text-editors"]
 edition = "2021"
+rust-version = "1.65"
 autoexamples = false
 
 build = "bindings/rust/build.rs"

@@ -1,8 +1,15 @@
 {
   "name": "codegraph-tree-sitter-zig",
   "version": "1.2.0",
-  "description": "Zig grammar for tree-sitter (maintained for codegraph-gen with Zig 0.15-0.17 support)",
-  "repository": "https://github.com/twn39/tree-sitter-zig",
+  "description": "Zig grammar for tree-sitter (ABI 15, Zig 0.15-0.17 support) maintained for codegraph-gen",
+  "homepage": "https://github.com/twn39/tree-sitter-zig#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/twn39/tree-sitter-zig.git"
+  },
+  "bugs": {
+    "url": "https://github.com/twn39/tree-sitter-zig/issues"
+  },
   "publishConfig": {
     "access": "public"
   },
@@ -14,10 +21,13 @@
   "main": "bindings/node",
   "types": "bindings/node",
   "keywords": [
-    "incremental",
-    "parsing",
     "tree-sitter",
-    "zig"
+    "zig",
+    "parser",
+    "grammar",
+    "incremental",
+    "ast",
+    "codegraph"
   ],
   "files": [
     "grammar.js",

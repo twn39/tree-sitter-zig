@@ -11,6 +11,35 @@ const Point = struct {
     }
 };
 
+const Color = enum {
+//    ^ definition.class
+    red,
+    green,
+
+    pub fn isRed(self: Color) bool {
+    //     ^ definition.method
+        return self == .red;
+    }
+};
+
+const Value = union(enum) {
+//    ^ definition.class
+    int: i32,
+
+    pub fn get(self: Value) i32 {
+    //     ^ definition.method
+        return self.int;
+    }
+};
+
+const Handle = opaque {
+//    ^ definition.class
+    pub fn close(self: *Handle) void {
+    //     ^ definition.method
+        _ = self;
+    }
+};
+
 /// Top-level helper
 pub fn main() void {
 //     ^ definition.function
