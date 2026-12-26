@@ -16,7 +16,7 @@
     }
   ],
   "metadata": {
-    "version": "1.2.0",
+    "version": "1.2.1",
     "license": "MIT",
     "description": "Zig grammar for tree-sitter (ABI 15, Zig 0.15-0.17 support) maintained for codegraph-gen",
     "authors": [

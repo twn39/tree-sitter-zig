@@ -1,6 +1,6 @@
 {
   "name": "codegraph-tree-sitter-zig",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Zig grammar for tree-sitter (ABI 15, Zig 0.15-0.17 support) maintained for codegraph-gen",
   "homepage": "https://github.com/twn39/tree-sitter-zig#readme",
   "repository": {
