@@ -1,15 +1,15 @@
 {
-  "name": "@tree-sitter-grammars/tree-sitter-zig",
-  "version": "1.1.2",
-  "description": "Zig grammar for tree-sitter",
-  "repository": "https://github.com/tree-sitter-grammars/tree-sitter-zig",
+  "name": "codegraph-tree-sitter-zig",
+  "version": "1.2.0",
+  "description": "Zig grammar for tree-sitter (maintained for codegraph-gen with Zig 0.15-0.17 support)",
+  "repository": "https://github.com/twn39/tree-sitter-zig",
   "publishConfig": {
     "access": "public"
   },
   "license": "MIT",
   "author": {
-    "name": "Amaan Qureshi",
-    "email": "amaanq12@gmail.com"
+    "name": "twn39",
+    "email": "twn39@163.com"
   },
   "main": "bindings/node",
   "types": "bindings/node",

@@ -1,13 +1,13 @@
 [package]
-name = "tree-sitter-zig"
-description = "Zig grammar for tree-sitter"
-version = "1.1.2"
-authors = ["Amaan Qureshi <amaanq12@gmail.com>"]
+name = "codegraph-tree-sitter-zig"
+description = "Zig grammar for tree-sitter (maintained for codegraph-gen with Zig 0.15-0.17 support)"
+version = "1.2.0"
+authors = ["twn39 <twn39@163.com>", "Amaan Qureshi <amaanq12@gmail.com>"]
 license = "MIT"
 readme = "README.md"
-keywords = ["incremental", "parsing", "tree-sitter", "zig"]
+keywords = ["incremental", "parsing", "tree-sitter", "zig", "codegraph"]
 categories = ["parser-implementations", "parsing", "text-editors"]
-repository = "https://github.com/tree-sitter-grammars/tree-sitter-zig"
+repository = "https://github.com/twn39/tree-sitter-zig"
 edition = "2021"
 autoexamples = false
 

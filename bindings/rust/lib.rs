@@ -10,7 +10,7 @@
 //! }
 //! "#;
 //! let mut parser = tree_sitter::Parser::new();
-//! let language = tree_sitter_zig::LANGUAGE;
+//! let language = codegraph_tree_sitter_zig::LANGUAGE;
 //! parser
 //!     .set_language(&language.into())
 //!     .expect("Error loading Zig parser");
